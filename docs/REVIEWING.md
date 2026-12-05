@@ -30,6 +30,16 @@ Ticking all five checks sets the entry to **verified**; ticking some sets **part
 
 Drafts are kept in your browser until you submit or discard them. They never leave your computer otherwise.
 
+## Preparing a review with Claude
+
+The skill in `.claude/skills/policy-tracker-review/` lets Claude (Claude Code in this repository, or a Claude chat with the skill added) check entries against their official texts before a person reviews them. It applies the five checks above and writes a log in `reviews/` with suggested edits and the evidence for each. It never edits `data/rules.csv` or sets verification. A person still opens the reviewer view, checks the evidence and submits the review under their own name.
+
+To list placeholder sources, partial dates, possible duplicates and a review sample without Claude:
+
+```bash
+python3 .claude/skills/policy-tracker-review/scripts/review_prep.py --country ID
+```
+
 ## For maintainers
 
 ### What the workflow does
